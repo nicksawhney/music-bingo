@@ -17,7 +17,12 @@ decade-spanning new round, and the most rested blackout in the library.
 | 3 | Nickelodeon & Disney | song titles | 30 | [open](https://open.spotify.com/playlist/1KhW4nqjmsLBZ4I6TYsyYA) | [view](https://bingobaker.com/view/11097910) |
 | 4 | Scorned Women | song titles | 31 | [open](https://open.spotify.com/playlist/3QVhWqKsVV7b6aNvWQFiDu) | [view](https://bingobaker.com/view/11097916) |
 | 5 | Warped Tour | artist names | 30 | [open](https://open.spotify.com/playlist/0qwrl529wmWeQAOukbDy5A) | [view](https://bingobaker.com/view/11097920) |
-| 6 | **Pop Hits — BLACKOUT** | song titles | 30 | [open](https://open.spotify.com/playlist/6wAzox9It7WRsXzukLV2O4) | [view](https://bingobaker.com/view/11097926) |
+| 6 | **Pop Hits — BLACKOUT** | song titles | 30 | [open](https://open.spotify.com/playlist/6wAzox9It7WRsXzukLV2O4) | [view](https://bingobaker.com/view/11097946) |
+
+> **R6 note:** the card generator ran five times for this round (a retry-loop bug, not a
+> BingoBaker failure), leaving boards `11097926`, `11097928`, `11097934`, `11097938` and
+> `11097946`. **`11097946` is the one that matches the PDF in `cards/1118/`** — the others
+> are orphans and should be ignored. Print the PDF and the question never comes up.
 
 Energy arc: diva warm-up → new hook while the room is fresh → nostalgia spike →
 scream-along → emo peak → modern blackout close.
