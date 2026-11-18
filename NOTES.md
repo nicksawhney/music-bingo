@@ -341,3 +341,66 @@ duplicate recordings.
 Fix used: repoint the *Millennials in Love* picks to love-specific songs (*Love On Top*,
 *No One*, *Stay*, *Make You Feel My Love*), which suits that round better anyway. Expect
 this every time these two rounds share a night.
+
+### Standing round-pair collisions (running list)
+
+Pairs that are *structurally* guaranteed to collide, not unlucky. Check these before
+building a lineup, not after.
+
+| Pair | Collision | Fix |
+|------|-----------|-----|
+| Pop Divas × Millennials in Love | 5 shared artists, same signature song each | Repoint Millennials to love-specific tracks |
+| Famous Intros × Wedding Reception / Karaoke Classics / Party Anthems | Both select on "most iconic song" | Swap *artists* out of Intros, never repin |
+| Famous Intros × any British round | ~8 shared artists (Queen, Beatles, Bowie, Stones, Phil Collins, Eurythmics, The Police, Led Zeppelin, Coldplay) | **These two can never share a night.** Pick one |
+| Scorned Women × Pop Hits blackout | *Since U Been Gone* — Kelly Clarkson, identical recording, on both lists | Drop it from Scorned Women (31 items is fine); Pop Hits is blackout and must hold 30 |
+
+The Scorned Women / Pop Hits one surfaced on 11/18 only because those two had never run
+on the same night before. **A clean `gen-refs.js` history doesn't mean a pair is safe —
+it means the pair hasn't met yet.** Diff the title round's `.txt` against the other
+round's `_spotify_ref.txt` right-hand side whenever two rounds share a night for the
+first time.
+
+### Seasonal staleness runs in both directions (2026-11-18)
+
+11/11's holiday blackout fell flat — Nick: holiday music in mid-November is premature,
+"the vibes weren't there." The round was fine; the date was wrong. **Deferred to 11/25,
+Thanksgiving Eve**, which is both the biggest bar night of the year and the first date
+the round can borrow real seasonal feeling.
+
+The mirror-image mistake is just as easy: the 10/21 Nickelodeon & Disney list still had
+**This Is Halloween** on it when it was cloned for 11/18, three weeks *after* Halloween.
+Swapped for *This Is Me* (Camp Rock). **When cloning a round forward, re-read it for
+items that were seasonal on the source date.** Clones carry the old calendar with them.
+
+### A reviewed `Title | Artist` file is the reliable way to build a new artist round (2026-11-18)
+
+NOTES has three separate entries on `build-artist-round` mispicking (Nelly → Nelly
+Furtado, Selena → Selena Gomez, Luke Combs → *Fast Car*) and one on `--covers` mispicking
+within the right artist (*Thriller* → *Human Nature*).
+
+The 11/18 Across the Pond round was built from a hand-written `_build.txt` of
+`Title | Artist` lines with `--covers` and resolved **30/30 correct on the first pass** —
+including the mononym traps that normally break it (Sade, Seal, Estelle, M.I.A.). Pinning
+the title alongside the artist is what defuses the mononym problem.
+
+Still read every line: `--covers` mispicks are silent. But curating to an explicit
+`_build.txt` first, then letting the card `.txt` carry bare artist names, is now the
+default path for a **new** artist round. `build-artist-round --reference` stays the right
+tool for *reusing* an existing round.
+
+### Curating a round against the rest of the night beats repairing it (2026-11-18)
+
+A British round overlaps every pop round in the library by default. Rather than build it
+and repair the dupes, the 11/18 R2 excluded at curation time: Adele and Dua Lipa (already
+Pop Divas card items), Harry Styles (Pop Hits plays *As It Was*), Lily Allen (Scorned
+Women plays *Smile*), Fleetwood Mac (Scorned Women plays *Silver Springs*).
+
+Result: 181 songs, 0 duplicates, zero `no track found` warnings, and no `fix-playlist.js`
+repair pass on the new round at all. **Read the other five rounds' `_spotify_ref.txt`
+files before writing the new round's list, not after building it.**
+
+### Name a geography round for the boundary it actually has (2026-11-18)
+
+"The Brits" was the working title until U2 and The Cranberries made the list — both
+Irish. Renamed **Across the Pond**. The conceit only exists when it's announced, so an
+inaccurate name is a heckle waiting to happen.

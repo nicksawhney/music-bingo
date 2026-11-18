@@ -1,0 +1,11 @@
+{
+  "rounds": [
+    { "file": "round1_pop_divas",              "id": "3Ql6nUApuY6qG2Xkl8EqJZ", "format": "artists" },
+    { "file": "round2_across_the_pond",        "id": "6UfcWbkZkHB6sUe5Sgd024", "format": "artists" },
+    { "file": "round3_nickelodeon_and_disney", "id": "1KhW4nqjmsLBZ4I6TYsyYA", "format": "titles"  },
+    { "file": "round4_scorned_women",          "id": "3QVhWqKsVV7b6aNvWQFiDu", "format": "titles"  },
+    { "file": "round5_warped_tour",            "id": "0qwrl529wmWeQAOukbDy5A", "format": "artists" },
+    { "file": "round6_pop_hits_blackout",      "id": "6wAzox9It7WRsXzukLV2O4", "format": "titles"  }
+  ],
+  "acceptedDupes": []
+}
