@@ -13,7 +13,7 @@
 - [Rotate rounds](feedback_rotate_rounds.md) — surface repeat rounds as a choice; Nick sometimes wants identical reruns
 - [Spotify delete solution](reference_spotify_delete_solution.md) — removal DOES work via PUT-replace in fix-playlist.js, not blocked
 - [Use real sources](feedback_use_real_sources.md) — get a guest's actual playlist; never reconstruct it from the theme
-- [WebSearch blocked](reference_websearch_blocked.md) — org Vertex policy blocks WebSearch; use WebFetch on a known URL
+- [WebSearch status](reference_websearch_blocked.md) — blocked on the old VM, works on the Mac; still confirm facts on two sources
 - [Clone/output format bug](reference_clone_output_format_bug.md) — clone-playlist --output writes titles even for artist rounds; copy the source week's .txt instead
 - [Keep novelty tracks](feedback_keep_novelty_tracks.md) — when trimming a round, cut the redundant song, not the goofy one
 - [Cohort-locked rounds](feedback_cohort_locked_rounds.md) — R&B Hits has gone stale; prefer decade-spanning rounds when the crowd is unpredictable

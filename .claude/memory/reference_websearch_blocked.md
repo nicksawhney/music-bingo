@@ -1,6 +1,6 @@
 ---
 name: reference_websearch_blocked
-description: WebSearch is blocked by org Vertex policy on this VM — use WebFetch against a known URL instead
+description: WebSearch was blocked on the old GCP VM; it works on the Mac (since 2026-12-16). Still cross-check facts on two sources
 metadata: 
   node_type: memory
   type: reference
@@ -19,3 +19,7 @@ global CLAUDE.md), and the org policy allowlist doesn't include `web_search`.
 against a URL you can name — Wikipedia, a news front page, a docs site. Fetching two
 independent sources is a good substitute for a search when the claim matters (this is how
 Dolly Parton's death was confirmed on 2026-08-26, via NPR + Wikipedia).
+
+**Update 2026-12-16:** Nick moved to his Mac and WebSearch works there (used to find GTA VI
+radio tracklists). The VM restriction no longer applies. The two-source habit still does:
+the GTA round was confirmed on gtaboss.gg + KeenGamer before anything was built.
