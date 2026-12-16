@@ -26,6 +26,32 @@ const path = require('path');
 
 const CONFIG_PATH = path.join(__dirname, '../bingobaker-config.json');
 
+// Use the installed Chrome rather than puppeteer's own Chromium download, whose
+// postinstall npm now holds back. PUPPETEER_EXECUTABLE_PATH still wins if set.
+const SYSTEM_CHROME = [
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+].find(p => fs.existsSync(p));
+
+// How far the run got. A failure before 'submitted' created nothing on
+// BingoBaker and is safe to rerun; after it, a board already exists and a
+// rerun leaves an orphan (11/18 ended up with five boards for one round).
+let stage = 'setup';
+let createdCardUrl = null;
+
+// Wait for an element to be visible before clicking. A bare page.click() on a
+// node that is still rendering fails with "Node is either not clickable or not
+// an Element" (hit on 12/16); fall back to a DOM click if the mouse click misses.
+async function clickWhenReady(page, selector) {
+  await page.waitForSelector(selector, { visible: true, timeout: 15000 });
+  try {
+    await page.click(selector);
+  } catch {
+    await page.$eval(selector, el => el.click());
+  }
+}
+
 function parseArgs(args) {
   const opts = {
     title: args[0],
@@ -94,13 +120,13 @@ async function createCard(page, opts, items) {
   // Set free space
   const freeSpaceChecked = await page.$eval('#id_has_free_space', el => el.checked);
   if (opts.freeSpace && !freeSpaceChecked) {
-    await page.click('#id_has_free_space');
+    await clickWhenReady(page, '#id_has_free_space');
   } else if (!opts.freeSpace && freeSpaceChecked) {
-    await page.click('#id_has_free_space');
+    await clickWhenReady(page, '#id_has_free_space');
   }
 
   // Click "Paste in a list of words" to reveal the textarea
-  await page.click('#more-link');
+  await clickWhenReady(page, '#more-link');
   await new Promise(r => setTimeout(r, 300));
 
   // Paste all items into extra_words (one per line)
@@ -110,10 +136,12 @@ async function createCard(page, opts, items) {
 
   // Set visibility
   const visMap = { public: '#id_visibility_0', hidden: '#id_visibility_1', private: '#id_visibility_2' };
-  await page.click(visMap[opts.visibility] || visMap.hidden);
+  await clickWhenReady(page, visMap[opts.visibility] || visMap.hidden);
 
   // Submit
   console.log('Generating card...');
+  await page.waitForSelector('#submit', { visible: true, timeout: 15000 });
+  stage = 'submitted';
   await Promise.all([
     page.waitForNavigation({ waitUntil: 'networkidle2', timeout: 30000 }),
     page.click('#submit'),
@@ -122,6 +150,7 @@ async function createCard(page, opts, items) {
   const cardUrl = page.url();
   const cardId = cardUrl.split('/').pop();
   console.log(`Card created: ${cardUrl}`);
+  createdCardUrl = cardUrl;
 
   return { cardUrl, cardId };
 }
@@ -136,7 +165,7 @@ async function downloadPdf(browser, page, cardId, opts) {
   // Show title checkbox
   if (opts.showTitle) {
     const checked = await page.$eval('input[name="show_name"]', el => el.checked);
-    if (!checked) await page.click('input[name="show_name"]');
+    if (!checked) await clickWhenReady(page, 'input[name="show_name"]');
   }
 
   // Get cookies and CSRF info for direct fetch
@@ -232,10 +261,17 @@ Options:
     process.exit(1);
   }
 
+  // A blackout with fewer than 30 items gives every player (nearly) the same card.
+  if (/blackout/i.test(opts.title) && items.length < 30) {
+    console.error(`Error: "${opts.title}" is a blackout round and needs 30 items so each card is different. Got ${items.length}.`);
+    process.exit(1);
+  }
+
   console.log(`Items loaded: ${items.length} from ${opts.file}`);
 
   const config = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
-  const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
+  const executablePath = process.env.PUPPETEER_EXECUTABLE_PATH || SYSTEM_CHROME;
+  const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'], executablePath });
   const page = await browser.newPage();
 
   try {
@@ -254,5 +290,12 @@ Options:
 
 main().catch(err => {
   console.error('Error:', err.message);
+  if (stage === 'submitted') {
+    console.error(createdCardUrl
+      ? `\nThe board WAS created: ${createdCardUrl}\nDo not rerun create. Download its PDF from that page.`
+      : `\nFailed after submitting, so a board may exist. Check bingobaker.com before rerunning.`);
+  } else {
+    console.error('\nNothing was created on BingoBaker. Safe to rerun.');
+  }
   process.exit(1);
 });

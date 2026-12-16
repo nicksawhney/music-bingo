@@ -9,21 +9,43 @@
  *   node scripts/spotify.js build-playlist "Round 3 - Guilty Pleasures" playlists/0401_round3_guilty_pleasures.txt
  *   node scripts/spotify.js build-playlist "Round 2 - April Fools Covers" playlists/0401_round2_april_fools_covers_spotify_ref.txt --covers
  *
- * Config: reads from SPOTIFY_CONFIG env var or ../spotify-mcp-server/spotify-config.json
+ * Config: reads from SPOTIFY_CONFIG env var or the repo's spotify-config.json
  */
 
 const fs = require('fs');
 const path = require('path');
 
-const CONFIG_PATH = process.env.SPOTIFY_CONFIG
-  || (fs.existsSync(path.join(__dirname, '../spotify-config.json'))
-    ? path.join(__dirname, '../spotify-config.json')
-    : path.join(__dirname, '../../spotify-mcp-server/spotify-config.json'));
+const CONFIG_PATH = process.env.SPOTIFY_CONFIG || path.join(__dirname, '../spotify-config.json');
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 
 function loadConfig() {
+  if (!fs.existsSync(CONFIG_PATH)) {
+    throw new Error(`No Spotify config at ${CONFIG_PATH}. Copy spotify-config.example.json to `
+      + `spotify-config.json, fill in clientId/clientSecret from the Spotify developer dashboard, `
+      + `then run: node scripts/spotify.js auth`);
+  }
   return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
+}
+
+// Accent-, case- and punctuation-insensitive, so "Beyonce" matches "Beyoncé",
+// "Celine Dion" matches "Céline Dion" and "Run-DMC" matches "Run–D.M.C.".
+function norm(s) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+// Pick the search result actually performed by `artist`. Spotify's ranking for
+// "title artist:X" is unstable and happily returns covers where X is only a
+// feature (e.g. John Legend's "What Christmas Means to Me" feat. Stevie Wonder).
+// Prefer X as primary artist, then X anywhere in the credits, then the top hit.
+function pickByArtist(results, artist) {
+  if (!artist) return { track: results[0], exact: true };
+  const want = norm(artist);
+  const primary = results.find(t => norm(t.artists[0].name) === want);
+  if (primary) return { track: primary, exact: true };
+  const credited = results.find(t => t.artists.some(a => norm(a.name) === want));
+  if (credited) return { track: credited, exact: false };
+  return { track: results[0], exact: false };
 }
 
 function saveConfig(config) {
@@ -173,12 +195,14 @@ async function buildPlaylist(config, playlistName, filePath, isCover = false) {
 
   for (const song of songs) {
     const query = song.artist ? `${song.title} artist:${song.artist}` : song.title;
-    const results = await searchTrack(config, query, 3);
+    const results = await searchTrack(config, query, 10);
 
     if (results.length > 0) {
-      const track = results[0];
+      const { track, exact } = pickByArtist(results, song.artist);
       trackUris.push(track.uri);
-      console.log(`  ✓ ${song.title} → "${track.name}" by ${track.artists.map(a => a.name).join(', ')}`);
+      const mark = exact ? '✓' : '⚠';
+      const note = exact ? '' : `   <-- ${song.artist} is not the primary artist, CHECK THIS`;
+      console.log(`  ${mark} ${song.title} → "${track.name}" by ${track.artists.map(a => a.name).join(', ')}${note}`);
     } else {
       notFound.push(song.title);
       console.log(`  ✗ ${song.title} → NOT FOUND`);
@@ -280,7 +304,7 @@ async function buildArtistRound(config, artistFile, options = {}) {
     const refTracks = await getPlaylistTracks(config, referenceId);
     for (const track of refTracks) {
       for (const artist of track.artists) {
-        referenceMap.set(artist.toLowerCase(), { trackName: track.name, uri: track.uri, artist });
+        referenceMap.set(norm(artist), { trackName: track.name, uri: track.uri, artist });
       }
     }
     console.log(`Reference loaded: ${referenceMap.size} artist entries\n`);
@@ -291,12 +315,12 @@ async function buildArtistRound(config, artistFile, options = {}) {
   const unmatched = [];
 
   for (const artist of artists) {
-    const overrideId = overrides.get(artist.toLowerCase());
+    const overrideId = overrides.get(norm(artist));
     if (overrideId) {
       matched.push({ artist, trackName: `[override: ${overrideId}]`, uri: `spotify:track:${overrideId}`, source: 'override' });
       continue;
     }
-    const ref = referenceMap.get(artist.toLowerCase());
+    const ref = referenceMap.get(norm(artist));
     if (ref) {
       matched.push({ artist, trackName: ref.trackName, uri: ref.uri, source: 'reference' });
     } else {
@@ -308,7 +332,7 @@ async function buildArtistRound(config, artistFile, options = {}) {
   const searched = [];
   for (const artist of unmatched) {
     // Check for manual override first
-    const overrideId = overrides.get(artist.toLowerCase());
+    const overrideId = overrides.get(norm(artist));
     if (overrideId) {
       searched.push({ artist, trackName: `[override: ${overrideId}]`, uri: `spotify:track:${overrideId}`, source: 'override' });
       continue;
@@ -586,7 +610,7 @@ async function main() {
         if (args[i] === '--override' && args[i + 1]) {
           const eqIdx = args[i + 1].indexOf('=');
           if (eqIdx > -1) {
-            overrides.set(args[i + 1].slice(0, eqIdx).toLowerCase(), args[i + 1].slice(eqIdx + 1));
+            overrides.set(norm(args[i + 1].slice(0, eqIdx)), args[i + 1].slice(eqIdx + 1));
           }
         }
       }
@@ -619,7 +643,11 @@ Commands:
   }
 }
 
-main().catch(err => {
-  console.error('Error:', err.message);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(err => {
+    console.error('Error:', err.message);
+    process.exit(1);
+  });
+}
+
+module.exports = { loadConfig, refreshIfNeeded, getPlaylistTracks, norm };

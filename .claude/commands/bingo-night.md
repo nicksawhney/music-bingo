@@ -47,10 +47,16 @@ node scripts/spotify.js auth
 ```
 
 This prints an authorize URL, catches the callback on `127.0.0.1:8888`, and writes fresh
-tokens back to `spotify-config.json`. Claude Code runs on a **remote GCP VM**, so the user
-must tunnel the callback port from their laptop first — have them run
-`ssh -L 8888:127.0.0.1:8888 <vm>`, then open the printed URL in their laptop browser.
-Opening the auth URL without the tunnel will fail at the redirect.
+tokens back to `spotify-config.json`. Run it in the background, read the URL from its
+output, and give it to the user to open. Claude Code runs on the user's Mac, so the
+callback lands directly — no tunnel. (Only if this ever runs on a remote machine again:
+the user must first run `ssh -L 8888:127.0.0.1:8888 <host>` from their laptop.)
+
+**Fresh machine?** `spotify-config.json` and `bingobaker-config.json` are gitignored and
+won't come with a clone — recreate them from the `.example.json` files (Spotify needs
+`clientId`, `clientSecret`, `redirectUri`; `auth` fills in the tokens). Run `npm install`
+too. npm will hold back puppeteer's Chromium download; that's fine, `bingobaker.js` uses
+the installed Chrome.
 
 Use `--prefix` with the event date so playlists group together in the user's Spotify library (the Spotify API doesn't support folders).
 
@@ -107,11 +113,20 @@ playlist → Ctrl+A → right-click → Add to playlist → New playlist), then 
 `node scripts/spotify.js my-playlists --search "name"`.
 
 **Final dedupe gate**: after building every playlist, run a pass that pulls all tracks back
-down and checks no recording appears twice across the whole night (see `scripts/gen-refs.js`
-for the 0826 event as a template). This also cleans Spotify's `- Remaster` / `(feat. X)` /
-`- From "Movie"` suffixes out of card items, which look bad printed. Watch for accented
-artist names ("Céline Dion" vs "Celine Dion") silently missing the reference lookup and
-falling back to a search pick that collides with another round.
+down and checks no song plays twice across the whole night. Write
+`playlists/{event_date}/rounds.json` (copy the previous event's for the shape) and run
+`node scripts/gen-refs.js {event_date}`. It flags the same song even as a different version
+(remaster, live, single edit), notes any title shared by two different artists, writes every
+`_spotify_ref.txt`, and fills title-round card `.txt` files from the playlists — stripping
+Spotify's `- Remaster` / `(feat. X)` suffixes while keeping any existing hand-typed spelling
+or deliberate shortening ("Let It Snow" for "Let It Snow! Let It Snow! Let It Snow!").
+Accents, punctuation and a leading "The" are ignored when matching artists ("Celine Dion" =
+"Céline Dion", "The Pretenders" = "Pretenders") — in `build-artist-round` references and
+overrides too.
+
+`build-playlist --covers` picks the result where the file's artist is the **primary**
+artist. A line marked `⚠ ... CHECK THIS` means no such result existed and it fell back to a
+feature or the top hit — fix those with `fix-playlist.js`.
 
 **If the user already has a Spotify playlist**, export it to a text file instead:
 
@@ -123,7 +138,11 @@ node scripts/spotify.js get-playlist <playlist-url-or-id> --output playlists/{ev
 
 ### 5. Generate bingo cards
 
-Once the text files are ready, generate bingo cards for each round:
+Once the text files are ready, generate bingo cards for each round — **one at a time, never
+in parallel or in a retry loop**. On failure the script says whether a board was already
+created: "Nothing was created... Safe to rerun" means rerun that round once; "The board WAS
+created" means don't rerun, or BingoBaker collects orphan boards. A title containing
+"BLACKOUT" with fewer than 30 items is refused.
 
 ```bash
 node scripts/bingobaker.js create "Round 1 - Pop Divas" playlists/{event_date}/round1_pop_divas.txt --date {event_date}
