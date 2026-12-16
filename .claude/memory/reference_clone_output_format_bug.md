@@ -22,6 +22,6 @@ card file directly — the playlists are exact clones, so the card items are gua
 match. Only fall back to `--format artists` for a genuinely new playlist, and eyeball the
 result for caps, honorifics, and collab credits.
 
-Also: `gen-refs.js` rewrites the card `.txt` from Spotify's raw titles, so any print
-re-casing (e.g. "Wake Me up" → "Wake Me Up") must be re-applied **after** the dedupe gate,
-as the last step before generating cards. Related: [[feedback-spotify-ref-files]]
+Also: since 2026-12-16 `gen-refs.js` keeps existing hand-typed title-round card text
+(casing, shortenings), so re-casing no longer has to be redone after the dedupe gate. Still
+diff the .txt against the source week's when cloning. Related: [[feedback-spotify-ref-files]]

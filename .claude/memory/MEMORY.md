@@ -1,7 +1,7 @@
 - [Nick - Music Bingo Host](user_profile.md) — hosts music bingo at a Fort Greene, Brooklyn pub
 - [Round energy feedback](feedback_round_energy.md) — Guilty Pleasures, Party Anthems & Songs With a Name all fall flat; the pub sings, it doesn't rave
 - [Tight round frames](feedback_tight_round_frames.md) — vibe themes produce AI-feeling mush; use identity rounds with a hard boundary
-- [Duets round tabled](project_duets_round_tabled.md) — curated and ready in playlists/0916/duets_TABLED.md, unrun
+- [Duets round tabled](project_duets_round_tabled.md) — offered 3x, redrafted 12/16 and dropped; don't re-offer unless Nick asks
 - [April 1st event plan](project_0401_event.md) — 6 rounds: 3 reuse, April Fools covers, new TBD, Famous Intros blackout
 - [BingoBaker settings](feedback_bingobaker_settings.md) — show title, 10 pages x 4 cards, free space, 5x5
 - [Spotify tooling](reference_spotify_mcp.md) — always scripts/spotify.js, never the MCP server; `spotify.js auth` re-authorizes
@@ -18,3 +18,4 @@
 - [Keep novelty tracks](feedback_keep_novelty_tracks.md) — when trimming a round, cut the redundant song, not the goofy one
 - [Cohort-locked rounds](feedback_cohort_locked_rounds.md) — R&B Hits has gone stale; prefer decade-spanning rounds when the crowd is unpredictable
 - [Thanksgiving Eve 11/25](project_1125_thanksgiving_eve.md) — holiday round deferred from 11/11, built and ready to clone
+- [12/16 Stars Do Christmas](project_1216_stars_do_christmas.md) — one holiday round only; ask how it landed, crooner swap is the fix

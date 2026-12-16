@@ -404,3 +404,26 @@ files before writing the new round's list, not after building it.**
 "The Brits" was the working title until U2 and The Cranberries made the list — both
 Irish. Renamed **Across the Pond**. The conceit only exists when it's announced, so an
 inaccurate name is a heckle waiting to happen.
+
+### New-machine setup gaps (2026-12-16)
+
+After the machine migration, `spotify-config.json` / `bingobaker-config.json` (gitignored)
+and `node_modules/` were missing. Recreate the configs from the `.example.json` files, run
+`node scripts/spotify.js auth` (no SSH tunnel on the Mac), and `npm install`. npm now holds
+back puppeteer's Chromium download — `bingobaker.js` uses the installed Chrome instead, so
+that's fine.
+
+### Fixed in code on 2026-12-16
+
+Each of these bit during the 12/16 build and is now handled by the scripts:
+
+| Problem | Fix |
+|---------|-----|
+| `build-playlist --covers` picked John Legend's *What Christmas Means to Me* (feat. Stevie) for a Stevie Wonder line; Spotify's ranking wasn't even stable between a search and the build a minute later | Picks the result whose **primary** artist is the file's artist; marks `⚠ CHECK THIS` when it can only find a feature |
+| Accents missed the `build-artist-round` reference (Beyonce/Beyoncé, Celine/Céline) and fell back to search | Reference, override and gen-refs matching ignore accents, case and punctuation |
+| gen-refs couldn't pair "The Pretenders" / "The Black Eyed Peas" with Spotify's names (11/11 refs had been patched by hand) | Leading "The" ignored when pairing |
+| gen-refs rewrote title-round cards with Spotify's text ("Wake Me up…", "You And Me", curly apostrophes, "Let It Snow! Let It Snow! Let It Snow!") | Keeps the existing hand-typed spelling or shortening when it names the same song |
+| gen-refs only caught the *identical* recording twice | Flags the same title + primary artist in any version; notes a title shared by two artists |
+| gen-refs read a possibly expired token straight from the config | Refreshes through `spotify.js` |
+| BingoBaker "Node is either not clickable" mid-form | Waits for each element before clicking; on failure prints whether a board was already created (rerun only if it says safe) |
+| A blackout with < 30 items makes identical cards | `bingobaker.js` refuses a "BLACKOUT" title with fewer than 30 items |

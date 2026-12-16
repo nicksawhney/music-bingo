@@ -26,3 +26,9 @@ already lists the repeat clusters, the two ballads to trim, the over-long card c
 a bench for sharpening the hook. Build it with an explicit `Title | Artist` file plus
 `build-playlist --covers` — collabs are where Spotify search picks the wrong artist's
 song. See [[feedback_tight_round_frames]].
+
+**2026-12-16:** offered a third time and redrafted live to be easier (cut deep pairings,
+added early-2000s rapper + singer hits, Nick's picks *Best Part*, *APT.*, *Promiscuous*,
+*Empire State of Mind*). After two drafts Nick said "I don't think this is working" and
+dropped it for another round. Don't offer it again unless Nick brings it up himself. The
+format itself may be the problem (two-name cells, guessing the collaborator), not the songs.
