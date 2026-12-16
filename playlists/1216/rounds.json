@@ -1,7 +1,7 @@
 {
   "rounds": [
     { "file": "round1_pop_divas",              "id": "2WTp4oPYeUNgeMzPRYh51P", "format": "artists" },
-    { "file": "round2_nickelodeon_and_disney", "id": "5YGf2mYGlcRF1a0mTO3tf6", "format": "titles"  },
+    { "file": "round2_grand_theft_auto",       "id": "4ay3P2whXRLBR3J83AI1wC", "format": "titles"  },
     { "file": "round3_stars_do_christmas",     "id": "4lrTd1FVUF8Qla5R61Wn9X", "format": "artists" },
     { "file": "round4_scorned_women",          "id": "552R4u0nBGcuk9zjFimXE6", "format": "titles"  },
     { "file": "round5_nyc_anthems",            "id": "1U8121NbrwRiBQVnNd3kYr", "format": "artists" },
