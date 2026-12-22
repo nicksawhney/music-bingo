@@ -18,4 +18,4 @@
 - [Keep novelty tracks](feedback_keep_novelty_tracks.md) — when trimming a round, cut the redundant song, not the goofy one
 - [Cohort-locked rounds](feedback_cohort_locked_rounds.md) — R&B Hits has gone stale; prefer decade-spanning rounds when the crowd is unpredictable
 - [Thanksgiving Eve 11/25](project_1125_thanksgiving_eve.md) — holiday round deferred from 11/11, built and ready to clone
-- [12/16 Stars Do Christmas](project_1216_stars_do_christmas.md) — one holiday round only; ask how it landed, crooner swap is the fix
+- [12/16 Stars Do Christmas + GTA VI](project_1216_stars_do_christmas.md) — both new rounds landed; reusable (Christmas in Dec, GTA any week)

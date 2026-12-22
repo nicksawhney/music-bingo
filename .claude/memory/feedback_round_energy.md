@@ -14,7 +14,9 @@ Rounds that **fall flat** — do not reuse without Nick asking for them by name:
 - **Songs With a Name** (as of 2/25/2026)
 
 Rounds that **land**: Scorned Women, Pop Divas, R&B Hits, Nickelodeon & Disney,
-NYC Anthems — the ones Nick re-runs week after week.
+NYC Anthems — the ones Nick re-runs week after week. Added 2026-12-16: **Grand Theft
+Auto VI** (pop-culture tie-in built from real in-game radio) and **Stars Do Christmas**
+(December only).
 
 **Why:** The winners share emotional investment + singability. The flops are either
 trivia-shaped (Songs With a Name) or novelty/club-hype that a seated pub crowd
