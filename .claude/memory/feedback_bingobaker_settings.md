@@ -12,4 +12,4 @@ Always use these BingoBaker settings when generating cards:
 
 **Why:** These are Nick's standard settings for pub bingo nights.
 
-**How to apply:** Remind Nick of these settings when generating cards, or automate them if we build BingoBaker tooling.
+**How to apply:** `scripts/bingobaker.js create` generates the cards; use these settings if a board is ever made by hand.

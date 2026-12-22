@@ -13,10 +13,14 @@ Rounds that **fall flat** — do not reuse without Nick asking for them by name:
 - **Party Anthems** (as of 9/16/2026)
 - **Songs With a Name** (as of 2/25/2026)
 
-Rounds that **land**: Scorned Women, Pop Divas, R&B Hits, Nickelodeon & Disney,
+Rounds that **land**: Scorned Women, Pop Divas, Nickelodeon & Disney,
 NYC Anthems — the ones Nick re-runs week after week. Added 2026-12-16: **Grand Theft
 Auto VI** (pop-culture tie-in built from real in-game radio) and **Stars Do Christmas**
 (December only).
+
+**R&B Hits** used to be on the landing list; Nick cut it 2026-11-11 (see
+[[feedback-cohort-locked-rounds]]). **Holiday blackout** fell flat 2026-11-11 because it was too
+early in the season, not because of the list.
 
 **Why:** The winners share emotional investment + singability. The flops are either
 trivia-shaped (Songs With a Name) or novelty/club-hype that a seated pub crowd

@@ -5,8 +5,9 @@ metadata:
   type: project
 ---
 
-2026-12-16 lineup: Pop Divas, Nickelodeon & Disney, **Stars Do Christmas** (new), Scorned
-Women, NYC Anthems, Soft Rock blackout. Files in `playlists/1216/`, Spotify playlist
+2026-12-16 lineup as played: Pop Divas, **Grand Theft Auto VI** (new; replaced Nickelodeon &
+Disney after the first build), **Stars Do Christmas** (new), Scorned Women, NYC Anthems, Soft
+Rock blackout. Files in `playlists/1216/`, Spotify playlist
 `4lrTd1FVUF8Qla5R61Wn9X` for the Christmas round.
 
 Stars Do Christmas = card shows an artist famous for non-Christmas music, plays their
@@ -16,9 +17,7 @@ cells (Katy Perry, Gwen Stefani, Destiny's Child).
 
 It's unknown whether the 11/11 holiday blackout ran on 11/25 — Nick didn't host that night.
 
-**Why:** next December, the reaction to this round decides whether it becomes the holiday
-standard. **How to apply:** ask Nick how R3 landed; if the weak three died, make the
-crooner swap. See [[project_1125_thanksgiving_eve]] and [[feedback_round_energy]].
+**How to apply:** it landed (below), so clone it for December nights as is. See [[project_1125_thanksgiving_eve]] and [[feedback_round_energy]].
 
 **Result (Nick, 2026-12-17):** both new rounds "went really well" — Stars Do Christmas
 (R3) and **Grand Theft Auto VI** (R2, songs from the game's real radio stations, files in

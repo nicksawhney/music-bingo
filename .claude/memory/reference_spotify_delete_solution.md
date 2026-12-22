@@ -24,12 +24,12 @@ which is fine — bingo playlists are shuffled at play time.
 
 `scripts/fix-playlist.js` implements this:
 `node scripts/fix-playlist.js <playlistId> --remove <id,...> [--add <id,...>]`
-Verified working 2026-08-19. This supersedes the "removal blocked" claim in
-NOTES.md and the bingo-night command doc. See [[reference_spotify_mcp]].
+Verified working 2026-08-19. See [[reference_spotify_mcp]].
 
-**Deleting a whole playlist:** `DELETE /playlists/{id}/followers` → 200, works.
+**Deleting a whole playlist:** conflicting evidence. `DELETE /playlists/{id}/followers` returned
+200 on 2026-09-16, but the 12/16 event guide records a dev-mode 403 when removing the unused
+Nickelodeon & Disney playlist, which was renamed "UNUSED - do not play" instead. Try it once; on
+a 403, rename the playlist and ask Nick to delete it in the app.
 Spotify has no true delete; unfollowing removes it from the library but the
 playlist object survives at its URL, so it's recoverable by re-following.
-Verified 2026-09-16 removing a duplicate Round 6. Nick can't get playlist IDs
-out of the Spotify UI, so do this from the CLI rather than telling him to
-right-click → Delete in the app.
+Nick can't get playlist IDs out of the Spotify UI, so try the CLI first.

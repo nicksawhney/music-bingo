@@ -20,8 +20,12 @@ on the 11/18 lineup collides with it.
 Still untested from 11/11: *Christmas In Harlem* (Kanye) was flagged as the weakest
 recognition link and never got a real read because the round died first.
 
+**Status as of 2026-12-22:** no `playlists/1125/` exists and Nick didn't host that night, so it's
+unknown whether the round ever got its fair date. It is still built, and overlaps Stars Do
+Christmas on 16 songs, so the two can't share a night unedited.
+
 **Why:** this is a scheduling decision, not a curation one — the round shouldn't be
 re-curated or retired before it gets a fair date.
 
-**How to apply:** when planning 11/25, offer the holiday blackout as the closer and clone
-it rather than rebuilding. See [[feedback_round_energy]] and [[feedback_rotate_rounds]].
+**How to apply:** for a December night, offer it as the closer and clone it rather than
+rebuilding. See [[feedback_round_energy]] and [[feedback_rotate_rounds]].

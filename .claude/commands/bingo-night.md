@@ -8,6 +8,20 @@ $ARGUMENTS — A description of the event: how many rounds, any themes, the vibe
 
 ## Steps
 
+### 0. Update memory first
+
+Before proposing any rounds, bring project memory up to date with what has happened since the
+last event:
+
+1. Read the recent commits (`git log`, with their messages and any `.claude/memory` changes)
+   and the latest `playlists/{date}/event_guide.md`.
+2. Correct any memory they contradict, and add what's missing, such as the last lineup and how
+   its rounds landed. If the reactions aren't recorded anywhere, ask the user.
+3. Run `./.claude/memory/restore-memory.sh --save` to copy memory into the repo. It only
+   copies, so also remove any deleted memory from `.claude/memory/`.
+
+Tell the user briefly what changed, then go on to step 1.
+
 ### 1. Plan the rounds
 
 Work with the user to design their rounds. A typical night has 5-7 rounds. Consider:

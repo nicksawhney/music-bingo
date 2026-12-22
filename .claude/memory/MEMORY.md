@@ -2,7 +2,6 @@
 - [Round energy feedback](feedback_round_energy.md) — Guilty Pleasures, Party Anthems & Songs With a Name all fall flat; the pub sings, it doesn't rave
 - [Tight round frames](feedback_tight_round_frames.md) — vibe themes produce AI-feeling mush; use identity rounds with a hard boundary
 - [Duets round tabled](project_duets_round_tabled.md) — offered 3x, redrafted 12/16 and dropped; don't re-offer unless Nick asks
-- [April 1st event plan](project_0401_event.md) — 6 rounds: 3 reuse, April Fools covers, new TBD, Famous Intros blackout
 - [BingoBaker settings](feedback_bingobaker_settings.md) — show title, 10 pages x 4 cards, free space, 5x5
 - [Spotify tooling](reference_spotify_mcp.md) — always scripts/spotify.js, never the MCP server; `spotify.js auth` re-authorizes
 - [Prefer artist format](feedback_artist_format.md) — use artist names on cards so Nick can hot-swap songs while hosting
@@ -17,5 +16,7 @@
 - [Clone/output format bug](reference_clone_output_format_bug.md) — clone-playlist --output writes titles even for artist rounds; copy the source week's .txt instead
 - [Keep novelty tracks](feedback_keep_novelty_tracks.md) — when trimming a round, cut the redundant song, not the goofy one
 - [Cohort-locked rounds](feedback_cohort_locked_rounds.md) — R&B Hits has gone stale; prefer decade-spanning rounds when the crowd is unpredictable
-- [Thanksgiving Eve 11/25](project_1125_thanksgiving_eve.md) — holiday round deferred from 11/11, built and ready to clone
+- [Thanksgiving Eve 11/25](project_1125_thanksgiving_eve.md) — holiday blackout deferred from 11/11; unknown if it ran, still cloneable, overlaps Stars Do Christmas
 - [12/16 Stars Do Christmas + GTA VI](project_1216_stars_do_christmas.md) — both new rounds landed; reusable (Christmas in Dec, GTA any week)
+- [Sync memory every round](feedback_sync_memory_each_round.md) — update memory from the latest commits before planning each night
+- [12/23 two Christmas rounds](project_1223_two_christmas_rounds.md) — Christmas Classics blackout pairs cleanly with Stars Do Christmas; ask how it landed
