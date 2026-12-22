@@ -28,7 +28,7 @@ Work with the user to design their rounds. A typical night has 5-7 rounds. Consi
 
 - **Energy arc**: Start mellow, build to peak energy, end with a fast blackout round.
 - **Variety**: Mix up song-title rounds vs artist-name rounds.
-- **Crowd favorites**: Party Anthems and R&B Hits always land. Guilty Pleasures is a crowd-pleaser.
+- **Crowd favorites**: Scorned Women, Pop Divas, Nickelodeon & Disney and NYC Anthems land reliably. Party Anthems and Guilty Pleasures fall flat with this crowd, and R&B Hits depends on who shows up, so use those only when the user asks for them.
 - **Special rounds**: Covers (hear an unexpected voice, ID the original song), Famous Intros (blackout format), decades themes.
 - **25-30 items per round** is the sweet spot for a 5x5 card with free space. Each card gets a random 24. **Blackout rounds MUST have exactly 30 items** — with only 24, every card is identical and everyone wins simultaneously. 30 items ensures each card gets a unique random subset of 24.
 
@@ -42,7 +42,7 @@ Once the user approves a round's song list, write it to a text file in `playlist
 
 - One item per line (song titles OR artist names, depending on the round format)
 - File naming: `playlists/{event_date}/round{N}_{theme}.txt` (e.g., `playlists/0415/round1_pop_divas.txt`)
-- **ALWAYS create a `_spotify_ref.txt` alongside every round's `.txt`** — not just covers rounds. This records the exact song that plays for each card item, so the audio never drifts from the card and you have a written record of the real tracklist. Format: `Card Item | Song Title — Artist`. For covers rounds use `Song Title | Cover Artist (original: Original Artist)`. For artist rounds, generate it from the built playlist (step 4). Never skip this file.
+- Create a `_spotify_ref.txt` alongside every round's `.txt`, covers or not. It records the exact song that plays for each card item, so the audio never drifts from the card. Format: `Card Item | Song Title — Artist`. For covers rounds use `Song Title | Cover Artist (original: Original Artist)`. For a new round, write it from the approved song list before building; `gen-refs.js` (step 4) refreshes it from the built playlist.
 
 ### 4. Build Spotify playlists
 
@@ -83,7 +83,9 @@ node scripts/spotify.js build-playlist "Round 3 - Guilty Pleasures" playlists/{e
 
 This creates playlists named like `[04/15 Bingo] Round 1 - Pop Divas` and adds all the tracks automatically.
 
-**Important — artist-name rounds**: Use `build-artist-round` instead of `build-playlist` for rounds where the .txt file contains artist names. It searches by `artist:NAME` (not title), and can reuse exact track URIs from an existing reference playlist to avoid mismatches:
+**New artist-name rounds**: build from the approved song list, not from bare artist names, because Spotify's artist search silently picks wrong songs. Write a `round{N}_{theme}_build.txt` with one `Song Title | Artist` per line, run `build-playlist` on it with `--covers`, and keep the artist names in the round's `.txt` for the cards.
+
+**Reused artist-name rounds with changes**: use `build-artist-round`, which reuses exact track URIs from an existing reference playlist and searches by `artist:NAME` for anything the reference lacks:
 
 ```bash
 # Dry-run: see proposed tracklist before building
@@ -119,6 +121,9 @@ URIs, so obscure or ambiguous titles can't get mis-searched:
 node scripts/spotify.js clone-playlist <source-playlist-id> "Round 3 - One-Hit Wonders" \
   --prefix "MM/DD Bingo" [--output playlists/{date}/roundN_theme.txt] [--ref playlists/{date}/roundN_theme_spotify_ref.txt]
 ```
+
+`--output` writes song titles, so for an artist-name round leave it off and copy the source
+week's card `.txt` instead.
 
 **A guest is contributing a playlist?** Spotify's dev-mode app returns 403 on
 `GET /playlists/{id}/tracks` and `/items` for playlists you don't own — following it into
