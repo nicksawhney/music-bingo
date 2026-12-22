@@ -1,0 +1,11 @@
+{
+  "rounds": [
+    { "file": "round1_pop_divas",                    "id": "28tmhp96F7pH5bEBeYJBYs", "format": "artists" },
+    { "file": "round2_nickelodeon_and_disney",       "id": "0XE9yzj15k043QQ8E7Ep1d", "format": "titles"  },
+    { "file": "round3_stars_do_christmas",           "id": "0kaLxAXzbXt2GKAWG13AUN", "format": "artists" },
+    { "file": "round4_grand_theft_auto",             "id": "5S4eXAQvPUA9SArjz2D1PB", "format": "titles"  },
+    { "file": "round5_karaoke_classics",             "id": "4lQe7oMI9CH97Pga4T9vLZ", "format": "titles"  },
+    { "file": "round6_christmas_classics_blackout",  "id": "5pyDTrweq4vHP5eokNLRBa", "format": "titles"  }
+  ],
+  "acceptedDupes": []
+}
